@@ -1,0 +1,43 @@
+# Quick Landing
+
+Plugin WordPress miễn phí để dựng landing page chạy quảng cáo: ghép section có sẵn, form thu lead, Facebook / TikTok Pixel + Conversion API, A/B test, tên miền riêng, cache HTML.
+
+**Trang giới thiệu:** https://tuan2099.github.io/quick-landing-plugin/
+**Tải bản mới nhất:** [quick-landing.zip](https://github.com/tuan2099/quick-landing-plugin/releases/latest/download/quick-landing.zip) · [Tất cả phiên bản](https://github.com/tuan2099/quick-landing-plugin/releases)
+
+## Cài đặt
+
+1. WordPress → **Plugins → Add New → Upload Plugin**, chọn `quick-landing.zip`, **Install Now** → **Activate**.
+2. Menu **Landing Pages → Tạo landing**, chọn một mẫu và sửa nội dung.
+
+Cập nhật: tải file mới, Upload Plugin như trên và chọn **Replace current with uploaded**. Landing và lead được giữ nguyên.
+
+Yêu cầu: WordPress 6.6+, PHP 7.4+.
+
+## Báo lỗi / góp ý
+
+Mở [Issue](https://github.com/tuan2099/quick-landing-plugin/issues) kèm: phiên bản WordPress, PHP, theme đang dùng và các bước để tái hiện lỗi.
+
+## Về repo này
+
+Repo này chứa **trang giới thiệu** (GitHub Pages, thư mục gốc) và **các bản phát hành** (mục Releases). Plugin phát hành theo giấy phép GPL-2.0-or-later.
+
+### Cấu hình trang giới thiệu
+
+Mọi thông tin có thể thay đổi nằm trong `SITE` ở đầu file [`assets/js/site.js`](assets/js/site.js): phiên bản, dung lượng, SHA-256, email, Zalo, URL form nhận tin. Mục nào để trống sẽ tự ẩn khỏi trang.
+
+### Form "Nhận tin khi có bản mới" (Google Sheets)
+
+1. Tạo một Google Sheet → **Tiện ích mở rộng → Apps Script**, dán đoạn dưới rồi **Lưu**.
+2. **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**; Thực thi với: *Tôi*; Ai có quyền truy cập: *Bất kỳ ai*.
+3. Copy URL kết thúc bằng `/exec` vào `newsletterUrl` trong `assets/js/site.js`.
+
+```js
+function doPost(e) {
+  var d = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) sheet.appendRow(['Thời gian', 'Họ tên', 'Email', 'Đồng ý', 'Trang']);
+  sheet.appendRow([new Date(), d.name || '', d.email || '', d.consent || '', d.source || '']);
+  return ContentService.createTextOutput('ok');
+}
+```
