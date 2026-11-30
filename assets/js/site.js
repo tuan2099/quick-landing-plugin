@@ -5,11 +5,9 @@
  *   contact channel / newsletter form, so the page never shows placeholder data.
  */
 const SITE = {
-	version: '0.2.0',
+	version: '0.2.1',
 	size: '160 KB',
-	sha256: '5b0c593344294d22db804d6f636d555f88dc698b2274a0c50c339a8865603773',
-	// Public repository that hosts this site + the release zips.
-	repo: 'https://github.com/tuan2099/quick-landing-plugin',
+	sha256: '58a11cd829e0ae65260a8244649527e85d56bde5e0b78f0cd338dc73f96a9b40',
 	email: 'hello@agilesoft.vn',
 	zalo: '0948593362', // số điện thoại Zalo
 	// Google Apps Script web-app URL that appends newsletter sign-ups to a Sheet (see README).
@@ -37,7 +35,11 @@ const SITE = {
 			wrap.remove();
 		}
 	} );
-	$$( 'a[data-download]' ).forEach( ( a ) => ( a.href = SITE.repo + '/releases/latest/download/quick-landing.zip' ) );
+	// The zip is served by this site itself (copied here by the plugin's `npm run release`).
+	$$( 'a[data-download]' ).forEach( ( a ) => {
+		a.href = 'download/quick-landing.zip';
+		a.setAttribute( 'download', 'quick-landing.zip' );
+	} );
 	$$( '[data-year]' ).forEach( ( el ) => ( el.textContent = new Date().getFullYear() ) );
 
 	/* ---------- Contact channels (hidden unless configured) ---------- */

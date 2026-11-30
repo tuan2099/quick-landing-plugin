@@ -1,9 +1,8 @@
 # Quick Landing
 
-Plugin WordPress miễn phí để dựng landing page chạy quảng cáo: ghép section có sẵn, form thu lead, Facebook / TikTok Pixel + Conversion API, A/B test, tên miền riêng, cache HTML.
+Plugin WordPress (có bản miễn phí) để dựng landing page chạy quảng cáo: ghép section có sẵn, form thu lead, Facebook / TikTok Pixel + Conversion API, A/B test, tên miền riêng, cache HTML.
 
-**Trang giới thiệu:** https://tuan2099.github.io/quick-landing-plugin/
-**Tải bản mới nhất:** [quick-landing.zip](https://github.com/tuan2099/quick-landing-plugin/releases/latest/download/quick-landing.zip) · [Tất cả phiên bản](https://github.com/tuan2099/quick-landing-plugin/releases)
+**Trang giới thiệu & tải về:** https://quick-landing-6grt.vercel.app/
 
 ## Cài đặt
 
@@ -20,7 +19,11 @@ Gửi email tới **hello@agilesoft.vn** kèm: phiên bản WordPress, PHP, them
 
 ## Về repo này
 
-Repo này chứa **trang giới thiệu** (GitHub Pages, thư mục gốc) và **các bản phát hành** (mục Releases). Plugin phát hành theo giấy phép GPL-2.0-or-later.
+Repo này chứa **trang giới thiệu** (thư mục gốc, deploy tự động lên Vercel và GitHub Pages mỗi lần push). File cài đặt nằm ở `download/quick-landing.zip` và được tải trực tiếp từ trang. Plugin phát hành theo giấy phép GPL-2.0-or-later.
+
+### Phát hành bản mới
+
+Trong repo plugin (đặt cạnh repo này): `npm run release`. Script build zip, chép sang `download/quick-landing.zip` và cập nhật phiên bản / dung lượng / SHA-256 trong `assets/js/site.js` và `index.html`. Sau đó commit + push repo này.
 
 ### Sửa giao diện
 
