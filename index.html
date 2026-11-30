@@ -12,313 +12,424 @@
 	<meta property="og:image" content="https://tuan2099.github.io/quick-landing-plugin/assets/img/og.jpg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<link rel="canonical" href="https://tuan2099.github.io/quick-landing-plugin/" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="theme-color" content="#e11d48" />
+	<link rel="canonical" href="https://tuan2099.github.io/quick-landing-plugin/" />
 	<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" />
+	<!-- Only the icons this page uses (keep the list alphabetical when adding one). -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=bolt,bug_report,build_circle,check_circle,close,code,compare_arrows,dashboard_customize,download,expand_more,forum,info,language,mail,menu,stay_current_portrait,table_chart,troubleshoot,verified,verified_user,zoom_in&display=block" />
 	<link rel="stylesheet" href="assets/css/site.css" />
 </head>
-<body>
-	<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<body class="bg-surface font-sans text-body-md text-on-surface antialiased">
+	<a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-on-surface focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-lg" href="#main">Bỏ qua tới nội dung</a>
 
-	<header class="nav" id="top">
-		<div class="wrap nav__row">
-			<a class="brand" href="#top" aria-label="Quick Landing – về đầu trang">
-				<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 5 9 18h6l-2 9 10-14h-6l1-8z" fill="#fff"/></svg>
-				<span>Quick Landing</span>
+	<!-- Header -->
+	<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-nav>
+		<div class="h-16 max-w-7xl mx-auto px-gutter-mobile md:px-margin flex items-center justify-between gap-4">
+			<a class="flex items-center gap-space-sm group" href="#top" aria-label="Quick Landing – về đầu trang">
+				<span class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center transition-transform group-hover:scale-105"><span class="icon text-on-primary text-[22px]" aria-hidden="true">bolt</span></span>
+				<span class="text-headline-sm text-on-surface font-extrabold tracking-tight">Quick Landing</span>
 			</a>
-			<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Mở menu">
-				<span></span><span></span><span></span>
-			</button>
-			<nav class="nav__menu" id="nav-menu" aria-label="Điều hướng chính">
-				<a href="#tinh-nang">Tính năng</a>
-				<a href="#hinh-anh">Hình ảnh</a>
-				<a href="#so-sanh">So sánh</a>
-				<a href="#hoi-dap">Hỏi đáp</a>
-				<a class="btn btn--sm" href="#tai-ve">Tải miễn phí</a>
+			<nav class="hidden md:flex items-center gap-space-lg" aria-label="Điều hướng chính">
+				<a class="text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#tinh-nang">Tính năng</a>
+				<a class="text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#hinh-anh">Hình ảnh</a>
+				<a class="text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#so-sanh">So sánh</a>
+				<a class="text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#hoi-dap">Hỏi đáp</a>
 			</nav>
+			<div class="flex items-center gap-2">
+				<a class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-space-lg rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary transition-colors" href="#tai-ve"><span class="icon mr-space-xs text-[18px]" aria-hidden="true">download</span>Tải miễn phí</a>
+				<button class="md:hidden w-11 h-11 rounded-xl border border-surface-container-high bg-surface-container-lowest flex items-center justify-center" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu" data-nav-toggle>
+					<span class="icon text-[24px]" aria-hidden="true">menu</span>
+				</button>
+			</div>
 		</div>
+		<nav class="md:hidden hidden border-t border-surface-container bg-surface-container-lowest px-gutter-mobile py-3" id="mobile-menu" aria-label="Menu điện thoại">
+			<a class="block py-3 text-body-lg font-medium text-on-surface" href="#tinh-nang">Tính năng</a>
+			<a class="block py-3 text-body-lg font-medium text-on-surface" href="#hinh-anh">Hình ảnh</a>
+			<a class="block py-3 text-body-lg font-medium text-on-surface" href="#so-sanh">So sánh</a>
+			<a class="block py-3 text-body-lg font-medium text-on-surface" href="#hoi-dap">Hỏi đáp</a>
+			<a class="mt-2 flex items-center justify-center min-h-[48px] rounded-xl bg-primary-container text-on-primary font-bold" href="#tai-ve"><span class="icon mr-space-xs text-[20px]" aria-hidden="true">download</span>Tải miễn phí</a>
+		</nav>
 	</header>
 
-	<main id="main">
+	<main class="w-full pt-16" id="main">
+		<span id="top"></span>
+
 		<!-- Hero -->
-		<section class="hero">
-			<div class="wrap hero__grid">
-				<div class="hero__text">
-					<p class="pill">Plugin WordPress · Miễn phí · Mã nguồn GPL</p>
-					<h1>Landing page chạy quảng cáo, dựng ngay trong <span class="hl">WordPress</span></h1>
-					<p class="lead">Ghép section có sẵn, chỉnh chữ và màu, bấm Xuất bản. Form thu lead, Pixel + Conversion API, A/B test, tên miền riêng đều có sẵn: không cần page builder, không phí thuê bao.</p>
-					<div class="actions">
-						<a class="btn btn--lg" href="#tai-ve" data-download>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+		<section class="relative w-full max-w-7xl mx-auto px-gutter-mobile md:px-margin pt-8 pb-16 lg:py-20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-6 flex flex-col items-start">
+					<div class="bg-primary-fixed text-primary-container text-label-md py-1.5 px-3.5 rounded-full inline-flex items-center gap-1.5 mb-5 shadow-sm">
+						<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse" aria-hidden="true"></span>
+						<span>Plugin WordPress · Miễn phí · Mã nguồn GPL</span>
+					</div>
+					<h1 class="text-display-lg-mobile lg:text-display-lg text-on-surface mb-5 leading-[1.15]">
+						Landing page chạy quảng cáo, dựng ngay trong <span class="text-primary-container underline decoration-primary-fixed-dim decoration-4 underline-offset-8">WordPress</span>
+					</h1>
+					<p class="text-body-lg text-secondary mb-8 max-w-xl leading-relaxed">
+						Ghép section có sẵn, chỉnh chữ và màu, bấm Xuất bản. Form thu lead, Pixel + Conversion API, A/B test, tên miền riêng đều có sẵn: không cần page builder, không phí thuê bao.
+					</p>
+					<div class="flex flex-wrap items-center gap-4 mb-6">
+						<a class="bg-primary-container hover:bg-primary text-on-primary font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-rose-600/25 hover:shadow-xl hover:shadow-rose-600/35 min-h-[52px] inline-flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0" href="#tai-ve">
+							<span class="icon text-[22px]" aria-hidden="true">download</span>
 							<span>Tải bản <span data-version>0.1.0</span></span>
 						</a>
-						<a class="btn btn--ghost btn--lg" href="#hinh-anh">Xem hình ảnh</a>
+						<a class="bg-surface-container-lowest hover:bg-surface-container-low text-on-surface text-label-lg px-6 py-3.5 rounded-xl shadow-sm border border-surface-container min-h-[48px] inline-flex items-center justify-center transition-colors" href="#hinh-anh">Xem hình ảnh</a>
 					</div>
-					<p class="meta">WordPress 6.6+ · PHP 7.4+ · <span data-size>153 KB</span> · Không giới hạn trang & lượt xem</p>
+					<p class="text-body-sm text-secondary flex items-start gap-2">
+						<span class="icon text-primary-container text-[18px]" aria-hidden="true">verified</span>
+						<span>WordPress 6.6+ · PHP 7.4+ · <span data-size>153 KB</span> · Không giới hạn trang &amp; lượt xem</span>
+					</p>
 				</div>
-				<div class="hero__media">
-					<figure class="browser">
-						<div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-						<img src="assets/img/builder.jpg" width="1280" height="800" alt="Builder của Quick Landing: danh sách trường chỉnh sửa bên trái, xem trước landing page bên phải" fetchpriority="high" />
+
+				<!-- Real screenshots: builder (desktop) + landing on a phone -->
+				<div class="lg:col-span-6 relative pb-10 sm:pb-12">
+					<div class="absolute -inset-8 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.14)_0%,rgba(225,29,72,0.04)_55%,transparent_75%)] pointer-events-none -z-10 blur-xl rounded-3xl" aria-hidden="true"></div>
+					<figure class="w-full bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden border border-surface-container">
+						<div class="bg-surface-container-high px-4 py-3 flex items-center gap-2" aria-hidden="true">
+							<span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-error"></i><i class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></i><i class="w-3 h-3 rounded-full bg-secondary-fixed"></i></span>
+							<span class="flex-1 max-w-sm mx-auto bg-surface-container-lowest text-secondary text-label-sm px-3 py-1 rounded-md text-center truncate shadow-sm">wp-admin › Landing Pages › Builder</span>
+							<span class="w-12"></span>
+						</div>
+						<button class="block w-full cursor-zoom-in" type="button" data-zoom="assets/img/builder.jpg" aria-label="Phóng to ảnh builder">
+							<img class="w-full h-auto" src="assets/img/builder.jpg" width="1280" height="800" alt="Builder của Quick Landing: các trường chỉnh sửa bên trái, xem trước landing page bên phải" fetchpriority="high" />
+						</button>
 					</figure>
-					<figure class="phone">
-						<img src="assets/img/mobile.jpg" width="390" height="844" alt="Landing page hiển thị trên điện thoại với nút gọi, Zalo và thanh đặt hàng" loading="lazy" />
+					<figure class="hidden sm:block absolute -bottom-2 -right-2 sm:-right-6 w-[150px] sm:w-[190px] bg-inverse-surface rounded-[28px] p-2 shadow-2xl shadow-rose-950/20 z-20 -rotate-2 hover:rotate-0 transition-transform duration-300">
+						<button class="block w-full cursor-zoom-in" type="button" data-zoom="assets/img/mobile.jpg" aria-label="Phóng to ảnh trên điện thoại">
+							<img class="w-full h-auto rounded-[20px]" src="assets/img/mobile.jpg" width="390" height="844" alt="Landing page trên điện thoại với nút gọi, Zalo và thanh Đặt hàng" loading="lazy" />
+						</button>
 					</figure>
 				</div>
 			</div>
 		</section>
 
-		<!-- Proof strip -->
-		<section class="stats" aria-label="Điểm nổi bật">
-			<div class="wrap stats__grid">
-				<div><strong>20</strong><span>section dựng sẵn</span></div>
-				<div><strong>0đ</strong><span>phí thuê bao</span></div>
-				<div><strong>~10×</strong><span>nhanh hơn nhờ cache HTML</span></div>
-				<div><strong>100%</strong><span>dữ liệu nằm trên website của bạn</span></div>
+		<!-- Stats -->
+		<section class="w-full bg-surface-container-low py-8 shadow-sm" aria-label="Điểm nổi bật">
+			<div class="max-w-7xl mx-auto px-gutter-mobile md:px-margin">
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+					<div class="flex flex-col items-center p-3"><span class="text-headline-xl text-primary-container tracking-tight">20</span><span class="text-body-md font-medium text-on-surface mt-1">section dựng sẵn</span></div>
+					<div class="flex flex-col items-center p-3"><span class="text-headline-xl text-primary-container tracking-tight">0đ</span><span class="text-body-md font-medium text-on-surface mt-1">phí thuê bao</span></div>
+					<div class="flex flex-col items-center p-3"><span class="text-headline-xl text-primary-container tracking-tight">~10×</span><span class="text-body-md font-medium text-on-surface mt-1">nhanh hơn nhờ cache HTML</span></div>
+					<div class="flex flex-col items-center p-3"><span class="text-headline-xl text-primary-container tracking-tight">100%</span><span class="text-body-md font-medium text-on-surface mt-1">dữ liệu nằm trên website của bạn</span></div>
+				</div>
 			</div>
 		</section>
 
 		<!-- Problem -->
-		<section class="section section--tight">
-			<div class="wrap narrow center">
-				<h2>Site WordPress không dùng page builder?</h2>
-				<p class="lead">Mỗi chiến dịch quảng cáo lại phải nhờ dev code một trang mới, hoặc cài cả một page builder nặng nề chỉ để làm vài landing page. Quick Landing giải quyết đúng việc đó: <strong>dựng landing nhanh, nhẹ, khó làm hỏng</strong>, mà không đụng vào theme đang chạy.</p>
+		<section class="w-full py-20">
+			<div class="max-w-3xl mx-auto px-gutter-mobile md:px-margin text-center">
+				<div class="bg-primary-fixed text-primary-container text-label-md py-1 px-3 rounded-full inline-flex items-center mb-4">Vấn đề thường gặp</div>
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface mb-4">Site WordPress không dùng page builder?</h2>
+				<p class="text-body-lg text-secondary leading-relaxed">Mỗi chiến dịch quảng cáo lại phải nhờ dev code một trang mới, hoặc cài cả một page builder nặng nề chỉ để làm vài landing page. Quick Landing giúp dựng landing nhanh, nhẹ, khó làm hỏng, mà không đụng vào theme đang chạy.</p>
 			</div>
 		</section>
 
 		<!-- Features -->
-		<section class="section" id="tinh-nang">
-			<div class="wrap">
-				<header class="head">
-					<p class="kicker">Tính năng</p>
-					<h2>Đủ những gì một landing chạy ads cần</h2>
-				</header>
-				<div class="features">
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">🧩</span>
-						<h3>20 section, 4 mẫu sẵn</h3>
-						<p>Hero, Lợi ích, Bảng giá, Đếm ngược, Trước – Sau, Bảng so sánh, FAQ, Bản đồ… Kéo thả sắp xếp, xem trước trên máy tính và điện thoại.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">⚡</span>
-						<h3>Trang trắng, tải siêu nhanh</h3>
-						<p>Không tải CSS/JS của theme hay plugin khác. Cache HTML trả trang trong vài mili-giây, kể cả trên hosting giá rẻ.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">📋</span>
-						<h3>Form thu lead chống spam</h3>
-						<p>Lưu lead trong WordPress, lọc, đổi trạng thái, xuất CSV, email báo ngay. Có ô đồng ý xử lý dữ liệu theo Nghị định 13.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">🎯</span>
-						<h3>Pixel + Conversion API</h3>
-						<p>Facebook, TikTok, GA4, Google Ads theo từng trang. Sự kiện Lead gửi cả từ trình duyệt lẫn server, không đếm trùng.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">🔗</span>
-						<h3>Google Sheets, Telegram, Webhook</h3>
-						<p>Lead tự đẩy sang bảng tính, nhóm chat của sale hoặc Zapier / Make / n8n. Lỗi thì tự gửi lại.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">🧪</span>
-						<h3>A/B test có thống kê</h3>
-						<p>Nhiều phiên bản cho một landing, chia traffic theo tỉ lệ, xem tỉ lệ chuyển đổi và độ tin cậy rồi chọn bản thắng.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">🌐</span>
-						<h3>Tên miền & đường dẫn</h3>
-						<p>Gắn tên miền riêng cho từng landing, đặt làm trang chủ, hoặc bỏ /lp/ khỏi đường dẫn. Có hướng dẫn trỏ DNS và nút kiểm tra.</p>
-					</article>
-					<article class="feature">
-						<span class="feature__icon" aria-hidden="true">📱</span>
-						<h3>Tối ưu cho điện thoại</h3>
-						<p>Nút gọi, Zalo, Messenger nổi; thanh "Đặt hàng" dính đáy màn hình. Lưu UTM, fbclid, gclid vào từng lead.</p>
-					</article>
-				</div>
+		<section class="w-full max-w-7xl mx-auto px-gutter-mobile md:px-margin py-16" id="tinh-nang">
+			<div class="flex flex-col items-center text-center mb-12">
+				<div class="bg-surface-container-high text-on-surface text-label-md px-3.5 py-1 rounded-full mb-3">Tối ưu chuyển đổi</div>
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-extrabold tracking-tight">Tính năng xây dựng riêng cho Marketer</h2>
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">dashboard_customize</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">20 section, 4 mẫu sẵn</h3>
+					<p class="text-body-md text-secondary">Kéo thả sắp xếp, xem trước trên máy tính và điện thoại.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">bolt</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Trang trắng, tải siêu nhanh</h3>
+					<p class="text-body-md text-secondary">Không tải CSS/JS của theme; cache HTML trả trang trong vài mili-giây.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">verified_user</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Form thu lead chống spam</h3>
+					<p class="text-body-md text-secondary">Lưu lead, xuất CSV, email báo ngay; có ô đồng ý theo Nghị định 13.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">troubleshoot</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Pixel + Conversion API</h3>
+					<p class="text-body-md text-secondary">Facebook, TikTok, GA4, Google Ads; gửi sự kiện Lead từ cả trình duyệt và server.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">table_chart</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Google Sheets, Telegram, Webhook</h3>
+					<p class="text-body-md text-secondary">Lead tự đẩy sang bảng tính và nhóm chat của sale; lỗi thì tự gửi lại.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">compare_arrows</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">A/B test có thống kê</h3>
+					<p class="text-body-md text-secondary">Chia traffic, xem tỉ lệ chuyển đổi và độ tin cậy, chọn bản thắng.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">language</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Tên miền &amp; đường dẫn</h3>
+					<p class="text-body-md text-secondary">Tên miền riêng cho từng landing, đặt làm trang chủ, bỏ /lp/.</p>
+				</article>
+				<article class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group border border-surface-container">
+					<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"><span class="icon text-primary-container text-[24px]" aria-hidden="true">stay_current_portrait</span></div>
+					<h3 class="text-headline-sm text-on-surface mb-2 font-bold">Tối ưu cho điện thoại</h3>
+					<p class="text-body-md text-secondary">Nút gọi, Zalo, Messenger nổi; thanh “Đặt hàng” dính đáy màn hình.</p>
+				</article>
 			</div>
 		</section>
 
 		<!-- Screenshots -->
-		<section class="section section--alt" id="hinh-anh">
-			<div class="wrap">
-				<header class="head">
-					<p class="kicker">Hình ảnh thật</p>
-					<h2>Xem plugin hoạt động</h2>
-				</header>
-				<div class="tabs" role="tablist" aria-label="Ảnh chụp màn hình">
-					<button role="tab" aria-selected="true" aria-controls="shot" data-shot="builder" data-caption="Builder: chọn section bên trái, sửa chữ và xem trước ngay bên phải.">Builder</button>
-					<button role="tab" aria-selected="false" aria-controls="shot" data-shot="templates" data-caption="Bắt đầu từ mẫu có sẵn: bán sản phẩm COD, khoá học, dịch vụ / spa, sự kiện.">Mẫu có sẵn</button>
-					<button role="tab" aria-selected="false" aria-controls="shot" data-shot="builder-mobile" data-caption="Xem trước landing trên điện thoại ngay trong builder.">Xem trên mobile</button>
-					<button role="tab" aria-selected="false" aria-controls="shot" data-shot="leads" data-caption="Quản lý lead: nguồn quảng cáo, trạng thái chăm sóc, kết quả gửi Google Sheets / Conversion API.">Quản lý lead</button>
-					<button role="tab" aria-selected="false" aria-controls="shot" data-shot="ab-test" data-caption="A/B test: chia traffic, so sánh tỉ lệ chuyển đổi và độ tin cậy, chọn bản thắng chỉ một cú bấm.">A/B test</button>
-					<button role="tab" aria-selected="false" aria-controls="shot" data-shot="domain" data-caption="Tên miền riêng: bảng bản ghi DNS được tạo sẵn cho đúng tên miền của bạn, kèm nút kiểm tra.">Tên miền riêng</button>
+		<section class="w-full bg-surface-container-low py-20 shadow-sm" id="hinh-anh">
+			<div class="max-w-7xl mx-auto px-gutter-mobile md:px-margin flex flex-col items-center">
+				<div class="bg-surface-container-high text-on-surface text-label-md px-3.5 py-1 rounded-full mb-3">Hình ảnh thật</div>
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-center text-on-surface mb-4 font-extrabold tracking-tight">Xem plugin hoạt động</h2>
+				<p class="text-body-md text-secondary text-center max-w-2xl mb-10">Ảnh chụp trực tiếp từ plugin, với một thương hiệu demo.</p>
+
+				<div class="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label="Ảnh chụp màn hình" data-tabs>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="true" aria-controls="shot" data-shot="builder" data-url="wp-admin › Landing Pages › Builder" data-caption="Builder: chọn section bên trái, sửa chữ, ảnh, màu và xem trước ngay bên phải.">Builder</button>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="false" aria-controls="shot" data-shot="templates" data-url="wp-admin › Landing Pages › Tạo landing" data-caption="Bắt đầu từ mẫu có sẵn: bán sản phẩm COD, khoá học, dịch vụ / spa, sự kiện – hoặc trang trống.">Mẫu có sẵn</button>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="false" aria-controls="shot" data-shot="builder-mobile" data-url="wp-admin › Landing Pages › Builder (điện thoại)" data-caption="Xem trước landing trên điện thoại ngay trong builder, kèm nút gọi, Zalo và thanh Đặt hàng dính đáy.">Xem trên mobile</button>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="false" aria-controls="shot" data-shot="leads" data-url="wp-admin › Landing Pages › Leads" data-caption="Quản lý lead trong WordPress: nguồn quảng cáo, trạng thái chăm sóc, kết quả gửi Google Sheets / Conversion API, xuất CSV.">Quản lý lead</button>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="false" aria-controls="shot" data-shot="ab-test" data-url="wp-admin › Landing Pages › Builder › A/B test" data-caption="A/B test: chia traffic theo tỉ lệ, so sánh tỉ lệ chuyển đổi và độ tin cậy, chọn bản thắng chỉ một cú bấm.">A/B test</button>
+					<button class="px-5 py-2.5 rounded-full text-label-md transition-all shadow-sm bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container aria-selected:bg-primary-container aria-selected:text-on-primary aria-selected:font-bold aria-selected:ring-2 aria-selected:ring-primary-container/20 active:scale-95" type="button" role="tab" aria-selected="false" aria-controls="shot" data-shot="domain" data-url="wp-admin › Landing Pages › Builder › Cài đặt" data-caption="Tên miền riêng: bảng bản ghi DNS tạo sẵn cho đúng tên miền của bạn, kèm hướng dẫn hosting và nút kiểm tra.">Tên miền riêng</button>
 				</div>
-				<figure class="shot">
-					<button class="shot__zoom" type="button" aria-label="Phóng to ảnh">
-						<img id="shot" src="assets/img/builder.jpg" width="1280" height="800" alt="Builder: chọn section bên trái, sửa chữ và xem trước ngay bên phải." loading="lazy" />
+
+				<figure class="w-full max-w-6xl bg-surface-container-lowest rounded-2xl shadow-2xl border border-surface-container overflow-hidden">
+					<div class="bg-surface-container-high px-4 py-3 flex items-center gap-2 border-b border-surface-container" aria-hidden="true">
+						<span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-error"></i><i class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></i><i class="w-3 h-3 rounded-full bg-secondary-fixed"></i></span>
+						<span class="flex-1 max-w-md mx-auto bg-surface-container-lowest text-secondary text-label-sm px-3 py-1 rounded-md text-center truncate shadow-sm" data-url-bar>wp-admin › Landing Pages › Builder</span>
+						<span class="w-12"></span>
+					</div>
+					<button class="relative block w-full cursor-zoom-in group" type="button" data-zoom-shot aria-label="Phóng to ảnh">
+						<img class="w-full h-auto transition-opacity duration-200" id="shot" src="assets/img/builder.jpg" width="1280" height="800" alt="Builder: chọn section bên trái, sửa chữ, ảnh, màu và xem trước ngay bên phải." loading="lazy" />
+						<span class="absolute right-3 bottom-3 w-10 h-10 rounded-full bg-on-surface/70 text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"><span class="icon text-[22px]">zoom_in</span></span>
 					</button>
-					<figcaption id="shot-caption">Builder: chọn section bên trái, sửa chữ và xem trước ngay bên phải.</figcaption>
 				</figure>
+				<p class="mt-6 text-center max-w-2xl text-body-md text-secondary leading-relaxed transition-opacity duration-150" id="shot-caption" aria-live="polite">Builder: chọn section bên trái, sửa chữ, ảnh, màu và xem trước ngay bên phải.</p>
 			</div>
 		</section>
 
-		<!-- How it works -->
-		<section class="section">
-			<div class="wrap">
-				<header class="head">
-					<p class="kicker">Bắt đầu trong 5 phút</p>
-					<h2>4 bước để có landing chạy quảng cáo</h2>
-				</header>
-				<ol class="steps">
-					<li><strong>Tải plugin</strong><span>File .zip ở cuối trang, miễn phí.</span></li>
-					<li><strong>Cài vào WordPress</strong><span>Plugins → Add New → Upload Plugin → Activate.</span></li>
-					<li><strong>Chọn mẫu, sửa nội dung</strong><span>Landing Pages → Tạo landing, đổi chữ, ảnh, màu.</span></li>
-					<li><strong>Xuất bản & chạy ads</strong><span>Dán Pixel, gắn link vào quảng cáo, lead về ngay.</span></li>
-				</ol>
+		<!-- Steps -->
+		<section class="w-full max-w-7xl mx-auto px-gutter-mobile md:px-margin py-20">
+			<div class="text-center mb-16">
+				<div class="bg-surface-container-high text-on-surface text-label-md px-3.5 py-1 rounded-full inline-block mb-3">Triển khai nhanh</div>
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-extrabold tracking-tight">Quy trình 4 bước đơn giản</h2>
 			</div>
+			<ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+				<li class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container flex flex-col items-start hover:-translate-y-1 transition-transform">
+					<span class="w-10 h-10 rounded-xl bg-primary-container text-on-primary text-headline-sm flex items-center justify-center font-extrabold mb-4 shadow-sm">01</span>
+					<h3 class="text-headline-sm text-on-surface font-bold mb-2">Tải plugin</h3>
+					<p class="text-body-sm text-secondary">Tải file .zip (<span data-size>153 KB</span>) ở cuối trang, miễn phí.</p>
+				</li>
+				<li class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container flex flex-col items-start hover:-translate-y-1 transition-transform">
+					<span class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface text-headline-sm flex items-center justify-center font-extrabold mb-4 shadow-sm">02</span>
+					<h3 class="text-headline-sm text-on-surface font-bold mb-2">Cài vào WordPress</h3>
+					<p class="text-body-sm text-secondary">Plugins → Add New → Upload Plugin → Activate.</p>
+				</li>
+				<li class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container flex flex-col items-start hover:-translate-y-1 transition-transform">
+					<span class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface text-headline-sm flex items-center justify-center font-extrabold mb-4 shadow-sm">03</span>
+					<h3 class="text-headline-sm text-on-surface font-bold mb-2">Chọn mẫu, sửa nội dung</h3>
+					<p class="text-body-sm text-secondary">Ghép các section có sẵn, đổi chữ, ảnh, màu và form thu lead.</p>
+				</li>
+				<li class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container flex flex-col items-start hover:-translate-y-1 transition-transform">
+					<span class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface text-headline-sm flex items-center justify-center font-extrabold mb-4 shadow-sm">04</span>
+					<h3 class="text-headline-sm text-on-surface font-bold mb-2">Xuất bản &amp; chạy ads</h3>
+					<p class="text-body-sm text-secondary">Dán Pixel, gắn link vào quảng cáo, lead về ngay.</p>
+				</li>
+			</ol>
 		</section>
 
 		<!-- Comparison -->
-		<section class="section section--alt" id="so-sanh">
-			<div class="wrap">
-				<header class="head">
-					<p class="kicker">So sánh</p>
-					<h2>Khác gì dịch vụ landing page thuê bao?</h2>
-					<p class="lead">Dịch vụ thuê bao tiện cho người chưa có website. Nếu bạn đã có WordPress, Quick Landing tận dụng luôn nó.</p>
-				</header>
-				<div class="compare" role="region" aria-label="Bảng so sánh" tabindex="0">
-					<table>
-						<thead>
-							<tr><th scope="col"></th><th scope="col" class="us">Quick Landing</th><th scope="col">Dịch vụ landing thuê bao</th></tr>
-						</thead>
-						<tbody>
-							<tr><th scope="row">Chi phí</th><td class="us">Miễn phí</td><td>Trả theo tháng / năm</td></tr>
-							<tr><th scope="row">Số trang, lượt xem</th><td class="us">Không giới hạn</td><td>Giới hạn theo gói</td></tr>
-							<tr><th scope="row">Dữ liệu lead</th><td class="us">Trong database WordPress của bạn</td><td>Trên server của nhà cung cấp</td></tr>
-							<tr><th scope="row">Khi ngừng trả phí</th><td class="us">Không ảnh hưởng</td><td>Trang có thể bị khoá</td></tr>
-							<tr><th scope="row">Tên miền</th><td class="us">Có sẵn trên site; thêm tên miền riêng tuỳ ý</td><td>Phải trỏ về server của họ</td></tr>
-							<tr><th scope="row">Cách dựng trang</th><td class="us">Ghép section, tự đẹp trên mobile</td><td>Thường là kéo thả tự do</td></tr>
-							<tr><th scope="row">Cần có sẵn</th><td>Một website WordPress</td><td class="neutral">Chỉ cần tài khoản</td></tr>
-						</tbody>
-					</table>
+		<section class="w-full bg-surface-container-low py-20" id="so-sanh">
+			<div class="max-w-5xl mx-auto px-gutter-mobile md:px-margin">
+				<div class="text-center mb-12">
+					<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-extrabold mb-3">Khác gì dịch vụ landing page thuê bao?</h2>
+					<p class="text-body-lg text-secondary">Dịch vụ thuê bao tiện cho người chưa có website. Nếu bạn đã có WordPress, Quick Landing tận dụng luôn nó.</p>
+				</div>
+				<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-surface-container" role="table" aria-label="So sánh Quick Landing với dịch vụ landing thuê bao">
+					<div class="grid grid-cols-12 gap-2 bg-surface-container-high p-3 sm:p-4 text-label-lg text-on-surface items-center" role="row">
+						<div class="col-span-4 font-bold" role="columnheader">Tiêu chí</div>
+						<div class="col-span-4 text-center" role="columnheader"><span class="bg-primary-container text-on-primary font-bold px-3 py-1 rounded-full text-xs shadow-sm inline-block">Quick Landing</span></div>
+						<div class="col-span-4 text-center text-secondary text-label-md sm:text-label-lg" role="columnheader">Dịch vụ landing thuê bao</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Chi phí</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center gap-1 font-bold text-primary-container text-body-sm sm:text-body-md" role="cell"><span class="icon text-[18px] hidden sm:inline-block" aria-hidden="true">check_circle</span><span>Miễn phí</span></div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Trả theo tháng / năm</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center bg-surface-container-low hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Số trang, lượt xem</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center gap-1 font-bold text-primary-container text-body-sm sm:text-body-md" role="cell"><span class="icon text-[18px] hidden sm:inline-block" aria-hidden="true">check_circle</span><span>Không giới hạn</span></div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Giới hạn theo gói</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Dữ liệu lead</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center gap-1 font-bold text-primary-container text-body-sm sm:text-body-md" role="cell"><span class="icon text-[18px] hidden sm:inline-block" aria-hidden="true">check_circle</span><span>Trong database WordPress của bạn</span></div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Trên server của nhà cung cấp</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center bg-surface-container-low hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Khi ngừng trả phí</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center gap-1 font-bold text-primary-container text-body-sm sm:text-body-md" role="cell"><span class="icon text-[18px] hidden sm:inline-block" aria-hidden="true">check_circle</span><span>Không ảnh hưởng</span></div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Trang có thể bị khoá</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Tên miền</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center gap-1 font-bold text-primary-container text-body-sm sm:text-body-md" role="cell"><span class="icon text-[18px] hidden sm:inline-block" aria-hidden="true">check_circle</span><span>Có sẵn trên site; thêm tên miền riêng tuỳ ý</span></div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Phải trỏ về server của họ</div>
+					</div>
+					<div class="grid grid-cols-12 gap-2 p-3 sm:p-4 items-center bg-surface-container-low hover:bg-surface-container transition-colors" role="row">
+						<div class="col-span-4 text-label-md sm:text-label-lg text-on-surface" role="rowheader">Cần có sẵn</div>
+						<div class="col-span-4 text-center bg-primary-fixed/30 py-2 px-1 rounded-xl flex items-center justify-center font-bold text-on-surface text-body-sm sm:text-body-md" role="cell">Một website WordPress</div>
+						<div class="col-span-4 text-center text-body-sm text-secondary" role="cell">Chỉ cần tài khoản</div>
+					</div>
 				</div>
 			</div>
 		</section>
 
 		<!-- Download -->
-		<section class="section" id="tai-ve">
-			<div class="wrap">
-				<div class="download">
-					<div class="download__main">
-						<p class="kicker">Tải về</p>
-						<h2>Quick Landing <span data-version>0.1.0</span></h2>
-						<p class="lead">Miễn phí, giấy phép GPL. Một file .zip, cài như mọi plugin WordPress.</p>
-						<a class="btn btn--lg" href="#" data-download>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-							<span>Tải quick-landing.zip (<span data-size>153 KB</span>)</span>
+		<section class="w-full max-w-7xl mx-auto px-gutter-mobile md:px-margin my-16" id="tai-ve">
+			<div class="bg-gradient-to-br from-inverse-surface via-[#1b2636] to-on-background p-6 sm:p-8 md:p-14 text-on-primary rounded-3xl shadow-2xl relative overflow-hidden">
+				<div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-primary-container/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+				<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+					<div class="lg:col-span-7 flex flex-col items-start">
+						<span class="bg-primary-container/30 text-primary-fixed text-label-md px-3 py-1 rounded-full mb-3">Phiên bản mới nhất</span>
+						<h2 class="text-headline-xl text-on-primary mb-2 font-black tracking-tight">Quick Landing <span data-version>0.1.0</span></h2>
+						<p class="text-headline-sm text-inverse-on-surface font-normal mb-8">Miễn phí, giấy phép GPL. Một file .zip, cài như mọi plugin WordPress.</p>
+						<a class="bg-primary-container hover:bg-primary text-on-primary font-bold text-base sm:text-lg px-6 sm:px-8 py-4 rounded-xl shadow-lg shadow-primary-container/30 inline-flex items-center gap-3 transition-transform hover:scale-[1.02] active:scale-100 min-h-[52px]" href="#" data-download>
+							<span class="icon text-[24px]" aria-hidden="true">download</span>
+							<span>Tải quick-landing.zip <span class="whitespace-nowrap">(<span data-size>153 KB</span>)</span></span>
 						</a>
-						<p class="meta">Yêu cầu: WordPress 6.6+ · PHP 7.4+ · Khuyên dùng đường dẫn tĩnh (permalink)</p>
-						<p class="meta"><a href="#" data-releases>Các phiên bản & ghi chú thay đổi</a><span data-sha-wrap> · SHA-256: <code data-sha>–</code></span></p>
+						<p class="text-body-sm text-secondary-fixed-dim mt-6 flex items-start gap-2">
+							<span class="icon text-[16px] mt-0.5" aria-hidden="true">info</span>
+							<span>Yêu cầu: WordPress 6.6+ · PHP 7.4+ · Khuyên dùng đường dẫn tĩnh (permalink)</span>
+						</p>
+						<p class="text-body-sm text-secondary-fixed-dim mt-2 break-all">
+							<a class="text-primary-fixed-dim underline underline-offset-2 hover:text-on-primary" href="#" data-releases>Các phiên bản &amp; ghi chú thay đổi</a><span data-sha-wrap> · SHA-256: <code class="text-[11px] text-inverse-on-surface" data-sha></code></span>
+						</p>
 					</div>
-					<div class="download__steps">
-						<h3>Cài đặt</h3>
-						<ol>
-							<li>Vào <b>Plugins → Add New → Upload Plugin</b>.</li>
-							<li>Chọn file <b>quick-landing.zip</b>, bấm <b>Install Now</b> rồi <b>Activate</b>.</li>
-							<li>Vào menu <b>Landing Pages → Tạo landing</b>.</li>
+					<div class="lg:col-span-5 bg-inverse-surface/90 border border-secondary/20 p-6 rounded-2xl shadow-md">
+						<h3 class="text-headline-sm text-on-primary font-bold mb-4 flex items-center gap-2"><span class="icon text-primary-container" aria-hidden="true">build_circle</span>Cài đặt</h3>
+						<ol class="flex flex-col gap-4 text-body-sm text-inverse-on-surface">
+							<li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container/40 text-on-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span><span>Vào <strong>Plugins → Add New → Upload Plugin</strong>.</span></li>
+							<li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container/40 text-on-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span><span>Chọn file <strong>quick-landing.zip</strong>, bấm <strong>Install Now</strong> rồi <strong>Activate</strong>.</span></li>
+							<li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container/40 text-on-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><span>Vào <strong>Landing Pages → Tạo landing</strong>.</span></li>
 						</ol>
-						<h3>Cập nhật bản mới</h3>
-						<p>Tải file mới, Upload Plugin như trên rồi chọn <b>Replace current with uploaded</b>. Landing và lead được giữ nguyên.</p>
+						<h3 class="text-label-lg text-on-primary font-bold mt-6 mb-2">Cập nhật bản mới</h3>
+						<p class="text-body-sm text-inverse-on-surface">Tải file mới, Upload Plugin như trên rồi chọn <strong>Replace current with uploaded</strong>. Landing và lead được giữ nguyên.</p>
 					</div>
 				</div>
 			</div>
 		</section>
 
 		<!-- FAQ -->
-		<section class="section section--alt" id="hoi-dap">
-			<div class="wrap narrow">
-				<header class="head">
-					<p class="kicker">Hỏi đáp</p>
-					<h2>Câu hỏi thường gặp</h2>
-				</header>
-				<div class="faq">
-					<details open>
-						<summary>Miễn phí thật không? Có giới hạn gì không?</summary>
-						<p>Miễn phí, không giới hạn số landing, lượt xem hay số lead. Plugin phát hành theo giấy phép GPL.</p>
-					</details>
-					<details>
-						<summary>Có làm chậm website đang chạy không?</summary>
-						<p>Không. Plugin chỉ chạy trên các trang landing; landing không tải CSS/JS của theme và được cache HTML nên rất nhẹ. Các trang khác của website không bị ảnh hưởng.</p>
-					</details>
-					<details>
-						<summary>Có dùng được với theme của tôi không?</summary>
-						<p>Có. Landing hiển thị ở chế độ "trang trắng", độc lập với theme, nên dùng được với hầu hết theme, kể cả theme tự code.</p>
-					</details>
-					<details>
-						<summary>Lead được lưu ở đâu? Có xuất ra Excel được không?</summary>
-						<p>Lead lưu trong database WordPress của bạn, xem tại menu Landing Pages → Leads. Có nút xuất CSV mở được bằng Excel, và có thể tự đẩy sang Google Sheets.</p>
-					</details>
-					<details>
-						<summary>Conversion API là gì, có cần không?</summary>
-						<p>Là cách gửi sự kiện Lead từ server thẳng tới Facebook / TikTok, giúp không bị mất số liệu do trình chặn quảng cáo hay iOS. Chỉ cần dán access token trong phần Cài đặt; không bắt buộc.</p>
-					</details>
-					<details>
-						<summary>Có dùng được tên miền riêng cho landing không?</summary>
-						<p>Có. Mỗi landing gắn được một tên miền hoặc subdomain riêng. Bạn trỏ DNS và thêm tên miền vào hosting theo hướng dẫn có sẵn trong plugin, rồi bấm Kiểm tra.</p>
-					</details>
-					<details>
-						<summary>Cập nhật phiên bản mới thế nào?</summary>
-						<p>Tải file .zip mới ở trang này, vào Plugins → Add New → Upload Plugin và chọn "Replace current with uploaded". Đăng ký nhận tin bên dưới để được báo khi có bản mới.</p>
-					</details>
-				</div>
+		<section class="w-full max-w-4xl mx-auto px-gutter-mobile md:px-margin py-16" id="hoi-dap">
+			<div class="text-center mb-12">
+				<div class="bg-surface-container-high text-on-surface text-label-md px-3 py-1 rounded-full inline-block mb-3">Giải đáp thắc mắc</div>
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-extrabold tracking-tight">Câu hỏi thường gặp</h2>
+			</div>
+			<div class="flex flex-col gap-3">
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Miễn phí thật không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Miễn phí, không giới hạn số landing, lượt xem hay số lead. Plugin phát hành theo giấy phép GPL-2.0, không có phí ẩn hay tính năng bị khoá.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Có làm chậm website không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Không. Plugin chỉ chạy trên các trang landing: landing không tải CSS/JS của theme và được trả từ cache HTML nên rất nhẹ. Các trang khác của website không bị ảnh hưởng.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Có dùng được với theme của tôi không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Có. Landing hiển thị ở chế độ "trang trắng", độc lập với theme, nên dùng được với hầu hết theme, kể cả theme tự code.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Lead được lưu ở đâu?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Trong database WordPress của chính bạn, xem tại Landing Pages → Leads và xuất CSV mở được bằng Excel. Có thể tự đẩy thêm sang Google Sheets, Telegram hoặc Webhook (Zapier, Make, n8n…).</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Conversion API là gì, có cần không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Là cách gửi sự kiện Lead từ server thẳng tới Facebook / TikTok, song song với Pixel trên trình duyệt, để không bị mất số liệu khi khách dùng trình chặn quảng cáo hay iOS chặn theo dõi. Hai nguồn dùng chung mã sự kiện nên không bị đếm trùng. Chỉ cần dán access token trong Cài đặt; không bắt buộc.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Có cần biết lập trình không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Không. Mọi thao tác là chọn section, nhập nội dung, thay ảnh và chọn màu, có xem trước ngay.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Có gắn tên miền riêng cho từng landing được không?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Có, subdomain hoặc tên miền khác đều được, không cần cài thêm WordPress. Bạn trỏ DNS và thêm tên miền vào hosting (bật SSL tại hosting) theo hướng dẫn có sẵn trong plugin, rồi bấm Kiểm tra.</p>
+				</details>
+				<details class="group bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-surface-container transition-shadow open:shadow-md">
+					<summary class="flex items-center justify-between gap-4 text-headline-sm text-on-surface font-bold list-none cursor-pointer"><span>Cập nhật phiên bản mới thế nào?</span><span class="icon text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary>
+					<p class="text-body-md text-secondary mt-3 leading-relaxed">Tải file .zip mới ở trang này, vào Plugins → Add New → Upload Plugin và chọn "Replace current with uploaded". Landing và lead được giữ nguyên.</p>
+				</details>
 			</div>
 		</section>
 
-		<!-- Newsletter + contact -->
-		<section class="section" id="lien-he">
-			<div class="wrap contact">
-				<div class="newsletter" data-newsletter>
-					<h2>Nhận tin khi có bản mới</h2>
-					<p>Thông báo phiên bản mới và mẹo chạy landing hiệu quả. Không spam.</p>
-					<form novalidate>
-						<label class="field"><span>Họ tên</span><input name="name" autocomplete="name" placeholder="Nguyễn Văn A" /></label>
-						<label class="field"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" required placeholder="ban@vidu.com" /></label>
-						<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-						<label class="consent"><input type="checkbox" name="consent" required /> <span>Tôi đồng ý nhận email từ Quick Landing và có thể huỷ bất cứ lúc nào.</span></label>
-						<button class="btn" type="submit">Đăng ký</button>
-						<p class="form-msg" role="status" aria-live="polite"></p>
-					</form>
+		<!-- Newsletter (shown only when SITE.newsletterUrl is set) + Support -->
+		<section class="w-full max-w-7xl mx-auto px-gutter-mobile md:px-margin pb-24" id="lien-he">
+			<div class="max-w-2xl mx-auto mb-16 bg-surface-container-lowest p-6 sm:p-8 rounded-2xl shadow-sm border border-surface-container" hidden data-newsletter>
+				<h2 class="text-headline-lg text-on-surface font-extrabold mb-2">Nhận tin khi có bản mới</h2>
+				<p class="text-body-md text-secondary mb-6">Thông báo phiên bản mới và mẹo chạy landing hiệu quả. Không spam.</p>
+				<form class="grid gap-4" novalidate>
+					<label class="grid gap-1.5 text-label-lg text-on-surface">Họ tên<input class="min-h-[44px] px-3.5 rounded-lg border border-surface-container-high text-body-lg font-normal focus:outline-none focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15" name="name" autocomplete="name" placeholder="Nguyễn Văn A" /></label>
+					<label class="grid gap-1.5 text-label-lg text-on-surface">Email <span class="sr-only">(bắt buộc)</span><input class="min-h-[44px] px-3.5 rounded-lg border border-surface-container-high text-body-lg font-normal focus:outline-none focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15 aria-[invalid=true]:border-error" name="email" type="email" autocomplete="email" required placeholder="ban@vidu.com" /></label>
+					<input class="absolute -left-[9999px] w-px h-px" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					<label class="flex items-start gap-3 text-body-sm text-secondary cursor-pointer"><input class="w-5 h-5 mt-0.5 accent-primary-container shrink-0" type="checkbox" name="consent" required /><span>Tôi đồng ý nhận email từ Quick Landing và có thể huỷ bất cứ lúc nào.</span></label>
+					<button class="justify-self-start min-h-[44px] px-6 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-bold disabled:opacity-60" type="submit">Đăng ký</button>
+					<p class="text-body-md font-semibold min-h-[1.4em]" role="status" aria-live="polite" data-form-msg></p>
+				</form>
+			</div>
+
+			<div class="flex flex-col items-center text-center mb-8">
+				<h2 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-extrabold tracking-tight">Cần hỗ trợ?</h2>
+			</div>
+			<div class="flex flex-wrap justify-center gap-6">
+				<div class="w-full md:w-[calc(33.333%-1rem)] bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container hover:shadow-md transition-all flex flex-col justify-between" data-channel="issues">
+					<div>
+						<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4"><span class="icon text-primary-container text-[24px]" aria-hidden="true">bug_report</span></div>
+						<h3 class="text-headline-sm text-on-surface font-bold mb-2">Báo lỗi / góp ý – GitHub Issues</h3>
+						<p class="text-body-sm text-secondary mb-6">Mở issue kèm phiên bản WordPress, PHP, theme đang dùng và các bước tái hiện lỗi.</p>
+					</div>
+					<a class="bg-surface-container hover:bg-surface-container-high text-on-surface text-label-md px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors min-h-[44px]" href="#" target="_blank" rel="noopener" data-channel-link><span class="icon text-[18px]" aria-hidden="true">code</span><span>Mở GitHub Issues</span></a>
 				</div>
-				<div class="channels">
-					<h2>Cần hỗ trợ?</h2>
-					<a class="channel" data-channel="issues" href="#" target="_blank" rel="noopener">
-						<span aria-hidden="true">🐞</span><span><strong>Báo lỗi / góp ý</strong><small>GitHub Issues</small></span>
-					</a>
-					<a class="channel" data-channel="email" href="#">
-						<span aria-hidden="true">✉️</span><span><strong>Email</strong><small data-channel-label></small></span>
-					</a>
-					<a class="channel" data-channel="zalo" href="#" target="_blank" rel="noopener">
-						<span aria-hidden="true">💬</span><span><strong>Zalo</strong><small data-channel-label></small></span>
-					</a>
+				<div class="w-full md:w-[calc(33.333%-1rem)] bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container hover:shadow-md transition-all flex flex-col justify-between" hidden data-channel="email">
+					<div>
+						<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4"><span class="icon text-primary-container text-[24px]" aria-hidden="true">mail</span></div>
+						<h3 class="text-headline-sm text-on-surface font-bold mb-2">Hỗ trợ qua Email</h3>
+						<p class="text-body-sm text-secondary mb-6">Hỏi về cài đặt, tích hợp và cách dùng.</p>
+					</div>
+					<a class="bg-surface-container hover:bg-surface-container-high text-on-surface text-label-md px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors min-h-[44px] break-all" href="#" data-channel-link><span data-channel-label></span></a>
+				</div>
+				<div class="w-full md:w-[calc(33.333%-1rem)] bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container hover:shadow-md transition-all flex flex-col justify-between" hidden data-channel="zalo">
+					<div>
+						<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-4"><span class="icon text-tertiary text-[24px]" aria-hidden="true">forum</span></div>
+						<h3 class="text-headline-sm text-on-surface font-bold mb-2">Zalo</h3>
+						<p class="text-body-sm text-secondary mb-6">Nhắn tin hỗ trợ nhanh.</p>
+					</div>
+					<a class="bg-surface-container hover:bg-surface-container-high text-on-surface text-label-md px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors min-h-[44px]" href="#" target="_blank" rel="noopener" data-channel-link><span data-channel-label></span></a>
 				</div>
 			</div>
 		</section>
 	</main>
 
-	<footer class="footer">
-		<div class="wrap footer__row">
-			<span>© <span data-year>2026</span> Quick Landing · Phát hành theo giấy phép GPL-2.0-or-later</span>
-			<span><a href="#tai-ve">Tải về</a> · <a href="#hoi-dap">Hỏi đáp</a> · <a href="#" data-releases>Phiên bản</a></span>
+	<footer class="w-full bg-surface-container-lowest shadow-[0_-1px_6px_rgba(0,0,0,0.02)]">
+		<div class="max-w-7xl mx-auto px-gutter-mobile md:px-margin py-space-xl">
+			<div class="flex flex-col md:flex-row items-center justify-between gap-space-lg">
+				<div class="flex flex-col sm:flex-row items-center gap-space-sm text-center sm:text-left">
+					<span class="w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center"><span class="icon text-on-primary text-[14px]" aria-hidden="true">bolt</span></span>
+					<p class="text-body-sm text-secondary">© <span data-year>2026</span> Quick Landing · Giấy phép GPL-2.0-or-later</p>
+				</div>
+				<div class="flex flex-wrap items-center justify-center gap-space-md text-body-sm text-secondary">
+					<a class="hover:text-primary-container transition-colors" href="#tai-ve">Tải về</a><span aria-hidden="true">·</span>
+					<a class="hover:text-primary-container transition-colors" href="#" data-releases>Các phiên bản</a><span aria-hidden="true">·</span>
+					<a class="hover:text-primary-container transition-colors inline-flex items-center gap-space-xs" href="#" data-repo><span class="icon text-[16px]" aria-hidden="true">code</span>GitHub</a>
+				</div>
+			</div>
 		</div>
 	</footer>
 
-	<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Ảnh phóng to">
-		<button type="button" class="lightbox__close" aria-label="Đóng">×</button>
-		<img alt="" />
+	<!-- Lightbox -->
+	<div class="fixed inset-0 z-[100] bg-on-surface/90 p-4 pt-16 flex items-center justify-center" hidden role="dialog" aria-modal="true" aria-label="Ảnh phóng to" data-lightbox>
+		<button class="absolute top-3 right-3 w-11 h-11 rounded-full bg-on-primary/15 text-on-primary flex items-center justify-center" type="button" aria-label="Đóng" data-lightbox-close><span class="icon text-[26px]" aria-hidden="true">close</span></button>
+		<img class="max-w-full max-h-[calc(100vh-6rem)] w-auto rounded-lg" alt="" />
 	</div>
 
 	<script src="assets/js/site.js" defer></script>

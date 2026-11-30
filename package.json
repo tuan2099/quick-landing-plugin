@@ -1,0 +1,13 @@
+{
+	"name": "quick-landing-site",
+	"private": true,
+	"description": "Product site for the Quick Landing WordPress plugin (GitHub Pages).",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "tailwindcss -i src/input.css -o assets/css/site.css --minify",
+		"watch": "tailwindcss -i src/input.css -o assets/css/site.css --watch"
+	},
+	"devDependencies": {
+		"tailwindcss": "^3.4.17"
+	}
+}

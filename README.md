@@ -22,6 +22,17 @@ Mở [Issue](https://github.com/tuan2099/quick-landing-plugin/issues) kèm: phi�
 
 Repo này chứa **trang giới thiệu** (GitHub Pages, thư mục gốc) và **các bản phát hành** (mục Releases). Plugin phát hành theo giấy phép GPL-2.0-or-later.
 
+### Sửa giao diện
+
+Giao diện dùng Tailwind CSS (thiết kế từ Google Stitch), được biên dịch sẵn ra `assets/css/site.css` để trang không phải tải Tailwind lúc chạy. Sau khi sửa class trong `index.html` hoặc `assets/js/site.js`:
+
+```bash
+npm install      # lần đầu
+npm run build    # biên dịch lại assets/css/site.css (hoặc: npm run watch khi đang sửa)
+```
+
+Icon dùng Material Symbols, chỉ tải các icon có trong tham số `icon_names` ở `<head>`. Thêm icon mới thì thêm tên vào danh sách đó (giữ thứ tự a–z).
+
 ### Cấu hình trang giới thiệu
 
 Mọi thông tin có thể thay đổi nằm trong `SITE` ở đầu file [`assets/js/site.js`](assets/js/site.js): phiên bản, dung lượng, SHA-256, email, Zalo, URL form nhận tin. Mục nào để trống sẽ tự ẩn khỏi trang.
