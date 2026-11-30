@@ -5,13 +5,13 @@
  *   contact channel / newsletter form, so the page never shows placeholder data.
  */
 const SITE = {
-	version: '0.1.0',
-	size: '153 KB',
-	sha256: 'a4a9c3399e2793e9b0498e652125acc11b39ab1bf03ace28bac76e825633dae9',
+	version: '0.2.0',
+	size: '160 KB',
+	sha256: '5b0c593344294d22db804d6f636d555f88dc698b2274a0c50c339a8865603773',
 	// Public repository that hosts this site + the release zips.
 	repo: 'https://github.com/tuan2099/quick-landing-plugin',
-	email: '', // ví dụ: 'hotro@tenmien.vn'
-	zalo: '', // số điện thoại Zalo, ví dụ: '0901234567'
+	email: 'hello@agilesoft.vn',
+	zalo: '0948593362', // số điện thoại Zalo
 	// Google Apps Script web-app URL that appends newsletter sign-ups to a Sheet (see README).
 	newsletterUrl: '',
 };
@@ -19,6 +19,13 @@ const SITE = {
 ( function () {
 	const $ = ( s, root = document ) => root.querySelector( s );
 	const $$ = ( s, root = document ) => Array.from( root.querySelectorAll( s ) );
+
+	// Local preview only (localhost / file): ?zalo=…&email=… fills contact data without editing SITE.
+	if ( /^(localhost|127\.0\.0\.1)$/.test( location.hostname ) || location.protocol === 'file:' ) {
+		const q = new URLSearchParams( location.search );
+		SITE.zalo = q.get( 'zalo' ) || SITE.zalo;
+		SITE.email = q.get( 'email' ) || SITE.email;
+	}
 
 	/* ---------- Version, download & repo links ---------- */
 	$$( '[data-version]' ).forEach( ( el ) => ( el.textContent = SITE.version ) );
@@ -31,13 +38,24 @@ const SITE = {
 		}
 	} );
 	$$( 'a[data-download]' ).forEach( ( a ) => ( a.href = SITE.repo + '/releases/latest/download/quick-landing.zip' ) );
-	$$( 'a[data-releases]' ).forEach( ( a ) => ( a.href = SITE.repo + '/releases' ) );
-	$$( 'a[data-repo]' ).forEach( ( a ) => ( a.href = SITE.repo ) );
 	$$( '[data-year]' ).forEach( ( el ) => ( el.textContent = new Date().getFullYear() ) );
 
 	/* ---------- Contact channels (hidden unless configured) ---------- */
 	const channels = {
-		issues: SITE.repo ? [ SITE.repo + '/issues', '' ] : null,
+		// Bug reports go to email (customers are never sent to GitHub).
+		bug: SITE.email
+			? [
+					'mailto:' +
+						SITE.email +
+						'?subject=' +
+						encodeURIComponent( 'Báo lỗi Quick Landing' ) +
+						'&body=' +
+						encodeURIComponent(
+							'Phiên bản Quick Landing: \nPhiên bản WordPress / PHP: \nTheme đang dùng: \nWebsite: \n\nMô tả lỗi và các bước tái hiện:\n\n'
+						),
+					'',
+			  ]
+			: null,
 		email: SITE.email ? [ 'mailto:' + SITE.email, SITE.email ] : null,
 		zalo: SITE.zalo ? [ 'https://zalo.me/' + SITE.zalo.replace( /\D/g, '' ), SITE.zalo ] : null,
 	};
@@ -51,6 +69,30 @@ const SITE = {
 		const label = $( '[data-channel-label]', card );
 		if ( label ) {
 			label.textContent = c[ 1 ];
+		}
+	} );
+
+	/* ---------- Plan "ask for a quote" buttons ---------- */
+	$$( '[data-quote]' ).forEach( ( box ) => {
+		const plan = box.dataset.quote;
+		const zalo = $( '[data-quote-zalo]', box );
+		const mail = $( '[data-quote-email]', box );
+		if ( SITE.zalo ) {
+			zalo.href = 'https://zalo.me/' + SITE.zalo.replace( /\D/g, '' );
+			zalo.hidden = false;
+		}
+		if ( SITE.email ) {
+			mail.href =
+				'mailto:' +
+				SITE.email +
+				'?subject=' +
+				encodeURIComponent( 'Báo giá Quick Landing ' + plan ) +
+				'&body=' +
+				encodeURIComponent( 'Chào bạn,\n\nMình muốn nhận báo giá gói ' + plan + ' cho website: \n\nCảm ơn bạn!' );
+			mail.hidden = false;
+		}
+		if ( ! SITE.zalo && ! SITE.email ) {
+			box.insertAdjacentHTML( 'beforeend', '<p class="text-center text-body-sm text-secondary">Thông tin liên hệ đang được cập nhật.</p>' );
 		}
 	} );
 

@@ -16,7 +16,7 @@ Yêu cầu: WordPress 6.6+, PHP 7.4+.
 
 ## Báo lỗi / góp ý
 
-Mở [Issue](https://github.com/tuan2099/quick-landing-plugin/issues) kèm: phiên bản WordPress, PHP, theme đang dùng và các bước để tái hiện lỗi.
+Gửi email tới **hello@agilesoft.vn** kèm: phiên bản WordPress, PHP, theme đang dùng và các bước để tái hiện lỗi. Zalo: 0948593362.
 
 ## Về repo này
 
