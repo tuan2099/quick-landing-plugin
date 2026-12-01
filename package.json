@@ -1,11 +1,13 @@
 {
 	"name": "quick-landing-site",
 	"private": true,
-	"description": "Product site for the Quick Landing WordPress plugin (GitHub Pages).",
+	"description": "Product site for the Quick Landing WordPress plugin by AgileSoft.",
+	"homepage": "https://quick-landing-6grt.vercel.app/",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
-		"build": "tailwindcss -i src/input.css -o assets/css/site.css --minify",
-		"watch": "tailwindcss -i src/input.css -o assets/css/site.css --watch"
+		"build": "tailwindcss -i src/input.css -o assets/css/site.css --minify && node scripts/seo.js",
+		"watch": "tailwindcss -i src/input.css -o assets/css/site.css --watch",
+		"seo": "node scripts/seo.js"
 	},
 	"devDependencies": {
 		"tailwindcss": "^3.4.17"
