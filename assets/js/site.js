@@ -7,7 +7,7 @@
 const SITE = {
 	version: '0.3.0',
 	size: '188 KB',
-	sha256: 'f472fabb119be874e19ca75e6d9d98761787dc2e4e252d757185ada3ad4655dc',
+	sha256: '0c4caae9fd5f7d0b859dd341dbc27abe4791f27220253716ffe3a76eba4bec08',
 	email: 'hello@agilesoft.vn',
 	zalo: '0948593362', // số điện thoại Zalo
 	// Google Apps Script web-app URL that appends newsletter sign-ups to a Sheet (see README).

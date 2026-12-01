@@ -2,7 +2,7 @@
 	"name": "quick-landing-site",
 	"private": true,
 	"description": "Product site for the Quick Landing WordPress plugin by AgileSoft.",
-	"homepage": "https://quick-landing-6grt.vercel.app/",
+	"homepage": "https://quicklanding.agilesoft.vn/",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "tailwindcss -i src/input.css -o assets/css/site.css --minify && node scripts/seo.js",

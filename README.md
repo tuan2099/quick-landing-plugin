@@ -2,7 +2,7 @@
 
 Plugin WordPress (có bản miễn phí) để dựng landing page chạy quảng cáo: ghép section có sẵn, form thu lead, Facebook / TikTok Pixel + Conversion API, A/B test, tên miền riêng, cache HTML.
 
-**Trang giới thiệu & tải về:** https://quick-landing-6grt.vercel.app/
+**Trang giới thiệu & tải về:** https://quicklanding.agilesoft.vn/
 
 ## Cài đặt
 
