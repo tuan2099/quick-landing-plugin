@@ -5,9 +5,9 @@
  *   contact channel / newsletter form, so the page never shows placeholder data.
  */
 const SITE = {
-	version: '0.3.0',
-	size: '188 KB',
-	sha256: '0c4caae9fd5f7d0b859dd341dbc27abe4791f27220253716ffe3a76eba4bec08',
+	version: '0.3.1',
+	size: '192 KB',
+	sha256: '380dda1f407f85ed0136258c4afafb3e2f88e2256ed8a571669c2e1044931278',
 	email: 'hello@agilesoft.vn',
 	zalo: '0948593362', // số điện thoại Zalo
 	// Google Apps Script web-app URL that appends newsletter sign-ups to a Sheet (see README).
