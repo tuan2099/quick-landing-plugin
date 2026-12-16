@@ -1,9 +1,9 @@
 {
 	"redirects": [
 		{
-			"source": "/:path*",
+			"source": "/(.*)",
 			"has": [ { "type": "host", "value": "quick-landing-6grt.vercel.app" } ],
-			"destination": "https://quicklanding.agilesoft.vn/:path*",
+			"destination": "https://quicklanding.agilesoft.vn/$1",
 			"permanent": true
 		}
 	]
